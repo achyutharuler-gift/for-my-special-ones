@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Sister</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+color:white;
+text-align:center;
+overflow:hidden;
+background:linear-gradient(270deg,#ff7eb3,#8a2be2,#ff9a9e,#f6d365,#5ee7df);
+background-size:1000% 1000%;
+animation:bgMove 15s infinite alternate;
+}
+
+@keyframes bgMove{
+0%{background-position:0%}
+100%{background-position:100%}
+}
+
+.slide{
+display:none;
+height:100vh;
+padding:30px;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+animation:fade 1s;
+}
+
+.active{
+display:flex;
+}
+
+@keyframes fade{
+from{opacity:0; transform:scale(0.9);}
+to{opacity:1; transform:scale(1);}
+}
+
+h1{
+font-size:40px;
+}
+
+p{
+font-size:20px;
+max-width:600px;
+}
+
+.photo{
+width:260px;
+border-radius:20px;
+margin:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.5);
+animation:zoom 6s infinite alternate;
+}
+
+@keyframes zoom{
+from{transform:scale(1);}
+to{transform:scale(1.1);}
+}
+
+button{
+padding:14px 28px;
+font-size:18px;
+border:none;
+border-radius:30px;
+background:linear-gradient(45deg,#ff4081,#8a2be2);
+color:white;
+cursor:pointer;
+margin-top:20px;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+pointer-events:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
+</audio>
+
+<!-- Slide 1 -->
+<div class="slide active">
+<h1>🎉 Happy Birthday Sister 🎉</h1>
+<p>A special surprise website made with love 💖</p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide">
+<h1>💜 My Wonderful Sister</h1>
+<p>You are kind, smart and amazing. I am lucky to have you!</p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Slide 3 (YOUR PHOTO) -->
+<div class="slide">
+<h1>👫 Brother & Sister</h1>
+
+<img class="photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHBwcJCQgKDBQNDAsLDBkSEw8UHRofHh0aHBwg
+JC4nICIsIxwcKDcpLDAxNDQ0Hyc5PTgyPC4zNDIBDAwMEA8QHxISHzQrJCQ0NDQ0NDQ0NDQ0NDQ0NDQ0
+NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NP/AABEIAJYAlgMBIgACEQEDEQH/xAAbAAEA
+AwEBAQEAAAAAAAAAAAAABQYHBAMCAf/EAD8QAAIBAgMFBgMGBQMFAQAAAAECAwQRAAUSITEGEyJB
+UWFxgZEHMoGRobHB0fAHFSNSYnKC4SMzQ1Oi/8QAGQEAAwEBAQAAAAAAAAAAAAAAAAECAwQF/8QA
+JBEAAgICAgICAgMAAAAAAAAAAAECEQMhEjEEQVEiMmFxkaH/2gAMAwEAAhEDEQA/APbKAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
+AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA">
+
+<p>A brother and sister share a special bond forever 💕</p>
+
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Slide 4 -->
+<div class="slide">
+<h1>🌟 Birthday Wishes</h1>
+<p>May your life be filled with happiness, success and lots of smiles.</p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Slide 5 -->
+<div class="slide">
+<h1>🎂 Cake Time</h1>
+<p>Make a wish and enjoy your birthday cake 🎂</p>
+<button onclick="nextSlide()">Next ➜</button>
+</div>
+
+<!-- Slide 6 -->
+<div class="slide">
+<h1>🎆 Final Surprise</h1>
+<p>Happy Birthday to the best sister in the world! 💖</p>
+
+<button onclick="playMusic()">🎵 Play Music</button>
+<button onclick="startConfetti()">Celebrate 🎉</button>
+
+</div>
+
+<canvas id="confetti"></canvas>
+
+<script>
+
+let currentSlide=0
+const slides=document.querySelectorAll(".slide")
+
+function nextSlide(){
+slides[currentSlide].classList.remove("active")
+currentSlide++
+if(currentSlide<slides.length){
+slides[currentSlide].classList.add("active")
+}
+}
+
+function playMusic(){
+document.getElementById("music").play()
+}
+
+const canvas=document.getElementById("confetti")
+const ctx=canvas.getContext("2d")
+
+canvas.width=window.innerWidth
+canvas.height=window.innerHeight
+
+let pieces=[]
+
+function startConfetti(){
+
+for(let i=0;i<200;i++){
+pieces.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height-canvas.height,
+size:Math.random()*8+4,
+speed:Math.random()*3+2,
+color:"hsl("+Math.random()*360+",100%,50%)"
+})
+}
+
+setTimeout(()=>{pieces=[]},7000)
+
+}
+
+function update(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height)
+
+pieces.forEach(p=>{
+p.y+=p.speed
+ctx.fillStyle=p.color
+ctx.fillRect(p.x,p.y,p.size,p.size)
+})
+
+requestAnimationFrame(update)
+
+}
+
+update()
+
+</script>
+
+</body>
+</html>
